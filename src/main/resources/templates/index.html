@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Factory Control System</title>
+    <meta name="description" content="Factory Management System Login" />
+    <meta name="author" content="Factory Control" />
+
+    <meta property="og:title" content="Factory Control System" />
+    <meta property="og:description" content="Factory Management System Login" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@factory_control" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    
+    <link rel="stylesheet" th:href="@{/css/index.css}" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <div class="page-container">
+     
+      <header>
+        <div class="caution-stripes"></div>
+        <nav>
+          <div class="logo">
+            <svg class="factory-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+              <path d="M17 18h1"></path>
+              <path d="M12 18h1"></path>
+              <path d="M7 18h1"></path>
+            </svg>
+            <h1>FACTORY<span class="highlight">CONTROL</span></h1>
+          </div>
+          <div class="nav-right">
+            <span class="system-text">Factory Management System</span>
+            <svg class="hardhat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0-6 3.5V8H4a2 2 0 0 0-2 2.5l2 9.5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l2-9.5A2 2 0 0 0 20 8h-2v-1.5A6 6 0 0 0 12 3"></path>
+              <line x1="4" y1="8" x2="20" y2="8"></line>
+            </svg>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Hero Section -->
+        <section class="hero">
+          <div class="container">
+            <div class="hero-content">
+              <div class="hero-text">
+                <h2>Welcome to <span class="highlight">Factory Management</span></h2>
+                <p>Modern factory operations require modern solutions. Track production, manage workforce, and optimize operations all from one place.</p>
+                
+                <div class="stats">
+                  <div class="studio">
+                    
+                      <path d="M20 10V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v5"></path>
+                      <path d="M4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2"></path>
+                      <path d="M12 3v16"></path>
+                    </svg>
+                    <span>10+ Facilities</span>
+                  </div>
+                  <div class="stat">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <span>1000+ Employees</span>
+                  </div>
+                </div>
+                
+                <!-- Moving parts animation -->
+                <div class="moving-part">
+                  <div class="moving-element"></div>
+                </div>
+              </div>
+              
+              <div class="login-container">
+                <div class="login-card">
+                  <div class="card-header">
+                    <div class="header-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0-6 3.5V8H4a2 2 0 0 0-2 2.5l2 9.5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l2-9.5A2 2 0 0 0 20 8h-2v-1.5A6 6 0 0 0 12 3"></path>
+                        <line x1="4" y1="8" x2="20" y2="8"></line>
+                      </svg>
+                      <h3>Employee Login</h3>
+                    </div>
+                    <p>Login to access the factory management system</p>
+                  </div>
+                  <div class="card-content">
+                    <form id="loginForm" th:action="@{/auth/login}" method="post">
+                      <div class="form-group">
+                        <label for="employeeId">Employee ID or Email</label>
+                        <input id="employeeId" name="employeeId" placeholder="Enter your employee ID or email" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-input">
+                          <input id="password" name="password" type="password" placeholder="Enter your password" required />
+                          <svg class="lock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                          </svg>
+                        </div>
+                      </div>
+                      <div th:if="${error != ''}" class="error-message">
+                        <p th:text="${error}"></p>
+                      </div>
+                      <button type="submit" id="loginButton" class="login-button">
+                        <span>Login</span>
+                      </button>
+                    </form>
+                  </div>
+                  <div class="card-footer">
+                    <a href="#">Forgot Password?</a>
+                    <a href="#">Contact IT Support</a>
+                    <a th:href="@{/auth/register}" class="register-link">Create Account</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Decorative gears -->
+          <div class="gear large"></div>
+          <div class="gear small"></div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+          <div class="container">
+            <h3>Factory Control <span class="highlight">Features</span></h3>
+            
+            <div class="feature-cards">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                    <path d="M17 18h1"></path>
+                    <path d="M12 18h1"></path>
+                    <path d="M7 18h1"></path>
+                  </svg>
+                </div>
+                <h4>Production Tracking</h4>
+                <p>Monitor production lines and track output metrics in real time.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0-6 3.5V8H4a2 2 0 0 0-2 2.5l2 9.5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l2-9.5A2 2 0 0 0 20 8h-2v-1.5A6 6 0 0 0 12 3"></path>
+                    <line x1="4" y1="8" x2="20" y2="8"></line>
+                  </svg>
+                </div>
+                <h4>Employee Management</h4>
+                <p>Manage shifts, attendance, and performance for all factory employees.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon warning">
+                  <div class="warning-light"></div>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+                <h4>Maintenance Alerts</h4>
+                <p>Receive alerts for scheduled maintenance and unexpected machinery issues.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Bottom conveyor -->
+        <div class="conveyor-belt"></div>
+      </main>
+
+      <footer>
+        <div class="container">
+          <div class="caution-stripes"></div>
+          <div class="footer-content">
+            <p>© 2025 Factory Control System</p>
+            <div class="footer-links">
+              <a href="#">Terms</a>
+              <a href="#">Privacy</a>
+              <a href="#">Support</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Toast notification container for login animation -->
+    <div id="toast" class="toast">
+      <div class="toast-content">
+        <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <div class="toast-message">
+          <p class="toast-title">Login Attempt</p>
+          <p class="toast-description">This is a demo. In a real app, you would be redirected.</p>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

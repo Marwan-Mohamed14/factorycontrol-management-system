@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Manager Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/manager.css}">
+    <script th:src="@{/js/manager.js}"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="page-container">
+        <div class="caution-stripes"></div>
+        <nav class="nav">
+          <div class="logo">
+            <svg class="factory-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+              <path d="M17 18h1"></path>
+              <path d="M12 18h1"></path>
+              <path d="M7 18h1"></path>
+            </svg>
+            <h1 class="logo-text">FACTORY<span class="highlight">MANAGER</span></h1>
+          </div>
+          <div class="nav-right">
+            <span class="system-status">Department: <span id="departmentName">Production</span></span>
+            <button class="btn logout-btn">Logout</button>
+          </div>
+        </nav>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">Department Management System</h1>
+           
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="announcements">Announcements</button>
+                <button class="tab-btn" data-tab="workers">Workers</button>
+                <button class="tab-btn" data-tab="work-assignments">Work Assignments</button>
+                <button class="tab-btn" data-tab="work-status">Work Status</button>
+            </div>
+
+            <!-- Announcements Section -->
+            <section id="announcements" class="tab-content active">
+                <div class="section-header">
+                    <h2>Department Announcements</h2>
+                    <button class="btn btn-primary" id="newAnnouncementBtn">
+                        <i class="fas fa-plus"></i> New Announcement
+                    </button>
+                </div>
+                <div class="cards-container" id="announcementsContainer">
+                    <!-- Cards will be added dynamically via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Workers Section -->
+            <section id="workers" class="tab-content">
+                <div class="section-header">
+                    <h2>Department Workers</h2>
+                    <button class="btn btn-primary" id="newWorkerBtn">
+                        <i class="fas fa-plus"></i> Add Worker
+                    </button>
+                </div>
+                <div class="cards-container" id="workersContainer">
+                    <!-- Cards will be added dynamically via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Work Assignments Section -->
+            <section id="work-assignments" class="tab-content">
+                <div class="section-header">
+                    <h2>Work Assignments</h2>
+                    <button class="btn btn-primary" id="newAssignmentBtn">
+                        <i class="fas fa-plus"></i> New Assignment
+                    </button>
+                </div>
+                <div class="cards-container" id="assignmentsContainer">
+                    <!-- Cards will be added dynamically via JavaScript -->
+                </div>
+            </section>
+
+            <!-- Work Status Section -->
+            <section id="work-status" class="tab-content">
+                <div class="section-header">
+                    <h2>Work Status Overview</h2>
+                    <div class="status-filters">
+                        <button class="btn btn-filter active" data-filter="all">All</button>
+                        <button class="btn btn-filter" data-filter="pending">Pending</button>
+                        <button class="btn btn-filter" data-filter="in-progress">In Progress</button>
+                        <button class="btn btn-filter" data-filter="completed">Completed</button>
+                    </div>
+                </div>
+                <div class="cards-container" id="workStatusContainer">
+                    <!-- Cards will be added dynamically via JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2025 Factory Management System</p>
+            <div class="footer-links">
+                <a href="#">Help</a>
+                <a href="#">Documentation</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- New Announcement Modal -->
+    <div class="modal" id="announcementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Announcement</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="announcementForm">
+                <div class="form-group">
+                    <label for="announcementTitle">Title</label>
+                    <input type="text" id="announcementTitle" placeholder="Important Update" required>
+                </div>
+                <div class="form-group">
+                    <label for="announcementContent">Message</label>
+                    <textarea id="announcementContent" placeholder="Enter your announcement message here..." rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="announcementPriority">Priority</label>
+                    <select id="announcementPriority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        <option value="Urgent">Urgent</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Post Announcement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Worker Modal -->
+    <div class="modal" id="workerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Worker</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="workerForm">
+                <div class="form-group">
+                    <label for="workerName">Full Name</label>
+                    <input type="text" id="workerName" placeholder="Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="workerEmail">Email</label>
+                    <input type="email" id="workerEmail" placeholder="jane.doe@factory.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="workerPosition">Position</label>
+                    <select id="workerPosition" required>
+                        <option value="" disabled selected>Select position</option>
+                        <option value="Operator">Operator</option>
+                        <option value="Technician">Technician</option>
+                        <option value="Specialist">Specialist</option>
+                        <option value="Supervisor">Supervisor</option>
+                        <option value="Trainee">Trainee</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="workerSkills">Skills</label>
+                    <div class="skill-input-container">
+                        <input type="text" id="skillInput" placeholder="Add skill">
+                        <button type="button" class="btn btn-primary" id="addSkillBtn">Add</button>
+                    </div>
+                    <div id="skillsList" class="skills-list">
+                        <!-- Skills will be added here -->
+                    </div>
+                    <p id="noSkillsMsg" class="no-skills-msg">No skills added yet</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Worker</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Work Assignment Modal -->
+    <div class="modal" id="assignmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Work Assignment</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="assignmentForm">
+                <div class="form-group">
+                    <label for="assignmentTitle">Assignment Title</label>
+                    <input type="text" id="assignmentTitle" placeholder="Machine Maintenance" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentDescription">Description</label>
+                    <textarea id="assignmentDescription" placeholder="Detailed description of the work to be done..." rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="assignmentWorker">Assign To</label>
+                    <select id="assignmentWorker" required>
+                        <option value="" disabled selected>Select worker</option>
+                        <!-- Workers will be added dynamically -->
+                    </select>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="assignmentPriority">Priority</label>
+                        <select id="assignmentPriority" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="assignmentDeadline">Deadline</label>
+                        <input type="date" id="assignmentDeadline" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Update Work Status Modal -->
+    <div class="modal" id="updateStatusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Work Status</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="updateStatusForm">
+                <input type="hidden" id="updateWorkId">
+                <div class="form-group">
+                    <label for="workTitle" class="modal-label">Assignment:</label>
+                    <p id="workTitle" class="modal-value"></p>
+                </div>
+                <div class="form-group">
+                    <label for="workAssignee" class="modal-label">Assigned To:</label>
+                    <p id="workAssignee" class="modal-value"></p>
+                </div>
+                <div class="form-group">
+                    <label for="currentStatus" class="modal-label">Current Status:</label>
+                    <p id="currentStatus" class="modal-value"></p>
+                </div>
+                <div class="form-group">
+                    <label for="newStatus">New Status</label>
+                    <select id="newStatus" required>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Delayed">Delayed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="statusNote">Note (Optional)</label>
+                    <textarea id="statusNote" placeholder="Add a note about this status update..." rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary cancel-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

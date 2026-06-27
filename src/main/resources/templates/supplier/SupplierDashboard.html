@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/supplier.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script th:src="@{js/supplier.js}"></script>
+</head>
+<body>
+    <!-- Header -->
+    <div class="page-container">
+        <div class="caution-stripes"></div>
+        <nav class="nav">
+          <div class="logo">
+            <svg class="factory-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+              <path d="M17 18h1"></path>
+              <path d="M12 18h1"></path>
+              <path d="M7 18h1"></path>
+            </svg>
+            <h1 class="logo-text">FACTORY<span class="highlight">SUPPLIER</span></h1>
+          </div>
+          <div class="nav-right">
+            <span class="system-status">Supplier: <span id="supplierName">Global Materials Inc.</span></span>
+            <button class="btn logout-btn">Logout</button>
+          </div>
+        </nav>
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h1 class="page-title">Material Requests Management</h1>
+           
+            <!-- Dashboard Summary -->
+            <div class="dashboard-summary">
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-inbox"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>New Requests</h3>
+                        <p class="summary-value" id="newRequestsCount">3</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Accepted</h3>
+                        <p class="summary-value" id="acceptedCount">12</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Denied</h3>
+                        <p class="summary-value" id="deniedCount">2</p>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Delivered</h3>
+                        <p class="summary-value" id="deliveredCount">8</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Material Requests Section -->
+            <section id="material-requests">
+                <div class="section-header">
+                    <h2>Material Requests</h2>
+                    <div class="status-filters">
+                        <button class="btn btn-filter active" data-filter="all">All</button>
+                        <button class="btn btn-filter" data-filter="pending">Pending</button>
+                        <button class="btn btn-filter" data-filter="accepted">Accepted</button>
+                        <button class="btn btn-filter" data-filter="denied">Denied</button>
+                        <button class="btn btn-filter" data-filter="delivered">Delivered</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="requests-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Material</th>
+                                <th>Quantity</th>
+                                <th>Department</th>
+                                <th>Request Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <!-- Table rows will be added dynamically via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2025 Factory Management System</p>
+            <div class="footer-links">
+                <a href="#">Help</a>
+                <a href="#">Documentation</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Request Details Modal -->
+    <div class="modal" id="requestDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Details</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="currentRequestId">
+                <div class="detail-row">
+                    <span class="detail-label">Request ID:</span>
+                    <span class="detail-value" id="detailRequestId"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Material:</span>
+                    <span class="detail-value" id="detailMaterial"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Quantity:</span>
+                    <span class="detail-value" id="detailQuantity"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Department:</span>
+                    <span class="detail-value" id="detailDepartment"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Requested By:</span>
+                    <span class="detail-value" id="detailRequestedBy"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Request Date:</span>
+                    <span class="detail-value" id="detailRequestDate"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Required By:</span>
+                    <span class="detail-value" id="detailRequiredBy"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value status-badge" id="detailStatus"></span>
+                </div>
+                <div class="detail-row" id="responseReasonContainer" style="display: none;">
+                    <span class="detail-label">Response Reason:</span>
+                    <span class="detail-value" id="detailResponseReason"></span>
+                </div>
+                <div class="detail-notes" id="detailNotesContainer">
+                    <h4>Additional Notes:</h4>
+                    <p id="detailNotes"></p>
+                </div>
+                
+                <div id="responseFormContainer">
+                    <h4 class="response-title">Your Response</h4>
+                    <div class="form-group">
+                        <label for="responseReason">Reason (Optional)</label>
+                        <textarea id="responseReason" placeholder="Provide a reason for your decision..." rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" id="responseButtonsContainer">
+                <button type="button" class="btn btn-danger" id="denyRequestBtn">Deny Request</button>
+                <button type="button" class="btn btn-primary" id="acceptRequestBtn">Accept Request</button>
+            </div>
+            <div class="modal-footer" id="deliveryButtonContainer" style="display: none;">
+                <button type="button" class="btn btn-secondary cancel-modal">Close</button>
+                <button type="button" class="btn btn-primary" id="markDeliveredBtn">Mark as Delivered</button>
+            </div>
+            <div class="modal-footer" id="closedRequestContainer" style="display: none;">
+                <button type="button" class="btn btn-secondary cancel-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+:root {
+    --background: hsl(0, 0%, 98%);
+    --foreground: hsl(0, 0%, 9%);
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(222.2, 84%, 4.9%);
+    --popover: hsl(0, 0%, 100%);
+    --popover-foreground: hsl(222.2, 84%, 4.9%);
+    --primary: #FFDD00;
+    --primary-foreground: #000000;
+    --secondary: hsl(0, 0%, 20%);
+    --secondary-foreground: hsl(0, 0%, 98%);
+    --muted: hsl(210, 40%, 96.1%);
+    --muted-foreground: hsl(215.4, 16.3%, 46.9%);
+    --accent: #FFDD00;
+    --accent-foreground: hsl(0, 0%, 9%);
+    --destructive: hsl(0, 84.2%, 60.2%);
+    --destructive-foreground: hsl(210, 40%, 98%);
+    --border: hsl(0, 0%, 80%);
+    --input: hsl(0, 0%, 80%);
+    --ring: #FFDD00;
+    --radius: 0.5rem;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+  
+  .page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  a {
+    color: var(--foreground);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  
+  a:hover {
+    color: var(--primary);
+  }
+  
+  /* Header & Navigation */
+  header {
+    width: 100%;
+  }
+  
+  .caution-stripes {
+    height: 8px;
+    background: repeating-linear-gradient(
+      45deg,
+      #FFDD00,
+      #FFDD00 10px,
+      #000000 10px,
+      #000000 20px
+    );
+  }
+  
+  nav {
+    background-color: #000000;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .factory-icon, .hardhat-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  
+  .factory-icon {
+    color: var(--primary);
+  }
+  
+  .hardhat-icon {
+    color: var(--primary);
+  }
+  
+  h1 {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .highlight {
+    color: var(--primary);
+  }
+  
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+  }
+  
+  .system-text {
+    font-size: 0.875rem;
+  }
+  
+  @media (max-width: 768px) {
+    .system-text {
+      display: none;
+    }
+  }
+  
+  /* Hero Section */
+  .hero {
+    background-color: #000000;
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  @media (min-width: 768px) {
+    .hero-content {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+  
+  .hero-text {
+    flex: 1;
+    color: white;
+  }
+  
+  .hero-text h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-text p {
+    color: #c8c8c9;
+    margin-bottom: 1.5rem;
+  }
+  
+  .stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .stat svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--primary);
+  }
+  
+  .stat span {
+    font-size: 0.875rem;
+  }
+  
+  .moving-part {
+    width: 100%;
+    height: 2rem;
+    background-color: #333333;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.25rem;
+  }
+  
+  .moving-element {
+    position: absolute;
+    height: 1rem;
+    width: 2rem;
+    background-color: var(--primary);
+    border-radius: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: move-right 8s linear infinite;
+  }
+  
+  /* Login Form */
+  .login-container {
+    flex: 1;
+  }
+  
+  .login-card {
+    background-color: white;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .card-header {
+    background-color: #000000;
+    color: white;
+    padding: 1.5rem;
+  }
+  
+  .header-icon {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .header-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--primary);
+  }
+  
+  .card-header h3 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  
+  .card-header p {
+    color: #c8c8c9;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+  
+  .card-content {
+    padding: 1.5rem;
+  }
+  
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+  
+  input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #333333;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    transition: border-color 0.3s;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  
+  .password-input {
+    position: relative;
+  }
+  
+  .lock-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1rem;
+    height: 1rem;
+    color: #333333;
+  }
+  
+  .login-button {
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  
+  .login-button:hover {
+    background-color: #FFE633;
+  }
+  
+  .login-button:active {
+    transform: scale(0.98);
+  }
+  
+  /* Added animation class for the login button */
+  .login-button.clicked {
+    animation: pulse-button 0.5s;
+  }
+  
+  @keyframes pulse-button {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.95);
+      background-color: #FFE633;
+      box-shadow: 0 0 10px #FFDD00;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    border-top: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+  }
+  
+  .card-footer a {
+    color: #4b5563;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+  
+  .card-footer a:hover {
+    color: #2563eb;
+  }
+  
+  .register-link {
+    color: #2563eb !important;
+    font-weight: 500;
+  }
+  
+  .register-link:hover {
+    color: #1d4ed8 !important;
+    text-decoration: underline;
+  }
+  
+  /* Features Section */
+  .features {
+    background-color: white;
+    padding: 4rem 0;
+  }
+  
+  .features h3 {
+    font-size: 1.75rem;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .feature-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  @media (min-width: 768px) {
+    .feature-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  .feature-card {
+    background-color: #F5F5F5;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.3s;
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-4px);
+  }
+  
+  .feature-icon {
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  
+  .feature-icon svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--primary);
+    position: relative;
+    z-index: 1;
+  }
+  
+  .warning-light {
+    position: absolute;
+    inset: 0;
+    background-color: var(--primary);
+    border-radius: 50%;
+    animation: pulse-warning 2s ease-in-out infinite;
+  }
+  
+  .feature-card h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+  
+  .feature-card p {
+    color: #555555;
+  }
+  
+  /* Conveyor Belt Animation - The only animation we're keeping */
+  .conveyor-belt {
+    height: 2.5rem;
+    background: repeating-linear-gradient(
+      90deg,
+      #333333,
+      #333333 20px,
+      #444444 20px,
+      #444444 40px
+    );
+    background-size: 40px 100%;
+    animation: conveyor-move 1s linear infinite;
+  }
+  
+  @keyframes conveyor-move {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 40px 0;
+    }
+  }
+  
+  /* Footer */
+  footer {
+    background-color: #000000;
+    color: white;
+    padding: 2rem 0;
+    margin-top: auto;
+  }
+  
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+  
+  .footer-links {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .footer-links a {
+    color: var(--primary);
+  }
+  
+  .footer-links a:hover {
+    color: #FFE633;
+  }
+  
+  /* Decorative Elements */
+  .gear {
+    position: absolute;
+    border-radius: 50%;
+    border: 4px dotted var(--primary);
+    opacity: 0.1;
+  }
+  
+  .gear.large {
+    width: 100px;
+    height: 100px;
+    bottom: -25px;
+    left: -25px;
+  }
+  
+  .gear.small {
+    width: 80px;
+    height: 80px;
+    top: 20px;
+    right: 30px;
+  }
+  
+  /* Animations */
+  @keyframes move-right {
+    0% {
+      transform: translate(-100%, -50%);
+    }
+    100% {
+      transform: translate(100%, -50%);
+    }
+  }
+  
+  @keyframes pulse-warning {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  /* Toast notification for login animation */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: white;
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.3s ease-out;
+    z-index: 1000;
+    max-width: 400px;
+  }
+  
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .toast-content {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  
+  .check-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+  
+  .toast-message {
+    flex-grow: 1;
+  }
+  
+  .toast-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  .toast-description {
+    font-size: 0.875rem;
+    color: #555555;
+  }
